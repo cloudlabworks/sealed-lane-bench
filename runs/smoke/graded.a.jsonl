@@ -1,0 +1,10 @@
+{"answer": 68, "correct": true, "family": "arith_word", "got": 68, "id": "arith_word-000", "status": "ok"}
+{"answer": 270, "correct": true, "family": "arith_word", "got": 270, "id": "arith_word-001", "status": "ok"}
+{"answer": 82, "correct": true, "family": "arith_word", "got": 82, "id": "arith_word-002", "status": "ok"}
+{"answer": 94, "correct": true, "family": "arith_word", "got": 94, "id": "arith_word-003", "status": "ok"}
+{"answer": 0, "correct": true, "family": "code_output", "got": 0, "id": "code_output-000", "status": "ok"}
+{"answer": 86, "correct": true, "family": "code_output", "got": 86, "id": "code_output-001", "status": "ok"}
+{"answer": 112, "correct": true, "family": "code_output", "got": 112, "id": "code_output-002", "status": "ok"}
+{"answer": 20, "correct": true, "family": "graph_path", "got": 20, "id": "graph_path-000", "status": "ok"}
+{"answer": 4, "correct": true, "family": "graph_path", "got": 4, "id": "graph_path-001", "status": "ok"}
+{"answer": 7, "correct": true, "family": "graph_path", "got": 7, "id": "graph_path-002", "status": "ok"}
