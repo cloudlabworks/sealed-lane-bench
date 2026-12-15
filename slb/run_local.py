@@ -22,14 +22,19 @@ def post(path, body, timeout=900):
         return json.loads(r.read())
 
 
-def main(model, items_path, out_path):
+def main(model, items_path, out_path, num_predict=None, num_ctx=None):
+    opts = dict(DECODING)
+    if num_predict:  # experiment override only; recorded on every output row
+        opts["num_predict"] = int(num_predict)
+    if num_ctx:
+        opts["num_ctx"] = int(num_ctx)
     with open(out_path, "w") as out:
         for item in map(json.loads, open(items_path)):
             t0 = time.time()
             r = post("/api/chat", {"model": model, "stream": False, "think": False,
-                                   "options": DECODING,
+                                   "options": opts,
                                    "messages": [{"role": "user", "content": item["prompt"]}]})
-            rec = {"id": item["id"], "model": model, "response": r["message"]["content"],
+            rec = {"id": item["id"], "model": model, "options": opts, "response": r["message"]["content"],
                    "done_reason": r.get("done_reason"), "eval_count": r.get("eval_count"),
                    "eval_duration_ns": r.get("eval_duration"),
                    "prompt_eval_duration_ns": r.get("prompt_eval_duration"),
@@ -42,4 +47,4 @@ def main(model, items_path, out_path):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:6])
