@@ -38,7 +38,8 @@ def grade(item: dict, out: dict) -> dict:
         got, status = None, "truncated"
     else:
         got, status = parse(out["response"])
-    return {"id": item["id"], "family": item["family"], "answer": item["answer"],
+    return {"id": item["id"], "family": item["family"], "level": item.get("level", 1),
+            "answer": item["answer"],
             "got": got, "status": status, "correct": status == "ok" and got == item["answer"]}
 
 
@@ -47,8 +48,8 @@ if __name__ == "__main__":
     rows = [grade(items[o["id"]], o) for o in map(json.loads, open(sys.argv[2]))]
     for row in rows:
         print(json.dumps(row, sort_keys=True))
-    fams = sorted({r["family"] for r in rows})
-    for f in fams + ["ALL"]:
-        rs = [r for r in rows if f == "ALL" or r["family"] == f]
+    groups = sorted({f"{r['family']}/L{r['level']}" for r in rows})
+    for f in groups + ["ALL"]:
+        rs = [r for r in rows if f == "ALL" or f"{r['family']}/L{r['level']}" == f]
         bad = {s: sum(r["status"] == s for r in rs) for s in ("unparseable", "truncated", "empty")}
-        print(f"{f:12s} {sum(r['correct'] for r in rs)}/{len(rs)} correct  {bad}", file=sys.stderr)
+        print(f"{f:16s} {sum(r['correct'] for r in rs)}/{len(rs)} correct  {bad}", file=sys.stderr)
