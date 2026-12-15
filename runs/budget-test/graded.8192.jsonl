@@ -1,0 +1,4 @@
+{"answer": 188, "correct": false, "family": "code_output", "got": null, "id": "code_output-L3-000", "level": 3, "status": "truncated"}
+{"answer": 550, "correct": true, "family": "code_output", "got": 550, "id": "code_output-L3-001", "level": 3, "status": "ok"}
+{"answer": 35, "correct": true, "family": "graph_path", "got": 35, "id": "graph_path-L2-000", "level": 2, "status": "ok"}
+{"answer": 55, "correct": false, "family": "graph_path", "got": 47, "id": "graph_path-L3-000", "level": 3, "status": "ok"}

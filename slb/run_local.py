@@ -9,9 +9,10 @@ import time
 import urllib.request
 
 OLLAMA = "http://127.0.0.1:11434"
-# v1: num_ctx/num_predict raised for L2/L3 items (v0 was 4096/1536). Truncation = wrong.
+# v1.1: num_predict 4096 from runs/budget-test (v1 3072, v0 1536). Truncation = wrong.
+# num_ctx 8192 covers the longest L3 prompt (~1.2k tokens) plus 4096 of output.
 DECODING = {"temperature": 0, "top_k": 1, "top_p": 1, "min_p": 0, "seed": 42,
-            "num_ctx": 8192, "num_predict": 3072}
+            "num_ctx": 8192, "num_predict": 4096}
 NO_PROXY = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 

@@ -1,0 +1,4 @@
+code_output/L3   1/2 correct  {'unparseable': 0, 'truncated': 1, 'empty': 0}
+graph_path/L2    1/1 correct  {'unparseable': 0, 'truncated': 0, 'empty': 0}
+graph_path/L3    0/1 correct  {'unparseable': 0, 'truncated': 0, 'empty': 0}
+ALL              2/4 correct  {'unparseable': 0, 'truncated': 1, 'empty': 0}
