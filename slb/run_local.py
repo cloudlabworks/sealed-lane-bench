@@ -1,0 +1,44 @@
+"""Run items against a local Ollama model with frozen decoding; write raw outputs.
+
+Usage: python3 -I run_local.py <model> items.jsonl outputs.jsonl
+Decoding is frozen here and goes into the manifest verbatim.
+"""
+import json
+import sys
+import time
+import urllib.request
+
+OLLAMA = "http://127.0.0.1:11434"
+DECODING = {"temperature": 0, "top_k": 1, "top_p": 1, "min_p": 0, "seed": 42,
+            "num_ctx": 4096, "num_predict": 1536}
+NO_PROXY = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
+def post(path, body, timeout=900):
+    req = urllib.request.Request(OLLAMA + path, data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json"})
+    with NO_PROXY.open(req, timeout=timeout) as r:
+        return json.loads(r.read())
+
+
+def main(model, items_path, out_path):
+    with open(out_path, "w") as out:
+        for item in map(json.loads, open(items_path)):
+            t0 = time.time()
+            r = post("/api/chat", {"model": model, "stream": False, "think": False,
+                                   "options": DECODING,
+                                   "messages": [{"role": "user", "content": item["prompt"]}]})
+            rec = {"id": item["id"], "model": model, "response": r["message"]["content"],
+                   "done_reason": r.get("done_reason"), "eval_count": r.get("eval_count"),
+                   "eval_duration_ns": r.get("eval_duration"),
+                   "prompt_eval_duration_ns": r.get("prompt_eval_duration"),
+                   "load_duration_ns": r.get("load_duration"), "wall_s": round(time.time() - t0, 2)}
+            out.write(json.dumps(rec, sort_keys=True) + "\n")
+            out.flush()
+            tps = rec["eval_count"] / (rec["eval_duration_ns"] / 1e9) if rec["eval_duration_ns"] else 0
+            print(f"{item['id']} {rec['done_reason']} {rec['eval_count']} tok {tps:.1f} tok/s "
+                  f"{rec['wall_s']}s", file=sys.stderr, flush=True)
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:4])

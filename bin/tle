@@ -1,0 +1,3 @@
+#!/bin/zsh -f
+# Bypass the OpenClaw egress proxy for public drand traffic (see egress-proxy-tls-errors skill).
+exec env -u HTTPS_PROXY -u HTTP_PROXY -u SSL_CERT_FILE ~/go/bin/tle "$@"
