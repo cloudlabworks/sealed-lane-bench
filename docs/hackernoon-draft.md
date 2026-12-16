@@ -41,8 +41,14 @@ unparseable answer counts as wrong.
 | Harder tiers (v1) | The 27B model scored 6/10 and a 1B baseline 0/10, so the exam now separates a strong model from a weak one |
 | Token budget test | Of the 27B's 4 misses, 2 were the output limit and 2 were real reasoning errors (a misread directed edge, a dropped `% 6 + 1`) |
 | Timing run, frozen settings | 10/12 correct, mean 194 s per item on the M4 Pro. Both misses ran out of room on the hardest tier while writing long, non-repeating work |
+| Anchors, same 12 items | 27B 10/12, a 30B mixture-of-experts model 8/12, the 1B baseline 1/12. The exam ranks three models in the order you would expect |
+| Repeat run, 30B model | 10/12 replies byte-identical, 12/12 the same final answer. The two that split were greedy near-ties, one at the 7th byte (index 6) |
 
-That last row is a limit we are keeping in view: on the hardest tier, a fixed budget partly measures
+The repeat row is why we report two numbers, not one: byte agreement and answer agreement.
+A near-tie can change the text without changing the answer, and a single "deterministic" score
+would hide which one happened.
+
+The last timing row is a limit we are keeping in view: on the hardest tier, a fixed budget partly measures
 how verbose the model is. Both lanes get the same budget, so the comparison stays fair.
 
 ## The remote lane
@@ -76,5 +82,6 @@ Code, runs and manifests: <!-- repo URL once Alex approves publishing -->
 | 6/10 vs 0/10 | `runs/hard-smoke/RESULT.md` |
 | 2 budget, 2 reasoning, with the two errors | `runs/budget-test/RESULT.md` via design file State |
 | 10/12, 194 s/item, verbose not looping | `runs/timing-4096/RESULT.md` |
+| 10/12, 8/12, 1/12 anchors; 10/12 bytes, 12/12 answers | `runs/anchor-control/RESULT.md` |
 | `:latest` stall | design file, Proof of Assay Round 1 |
 | Simple strategy, uptime billing | decentralizeai.tech/claim/nosana usage guide, read 12-15 |
