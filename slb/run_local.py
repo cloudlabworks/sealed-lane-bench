@@ -4,16 +4,20 @@ Usage: python3 -I run_local.py <model> items.jsonl outputs.jsonl
 Decoding is frozen here and goes into the manifest verbatim.
 """
 import json
+import os
 import sys
 import time
 import urllib.request
 
-OLLAMA = "http://127.0.0.1:11434"
+# Remote lane: SLB_OLLAMA_URL=https://<id>.node.k8s.prd.nos.ci (same code path, same decoding).
+OLLAMA = os.environ.get("SLB_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
 # v1.1: num_predict 4096 from runs/budget-test (v1 3072, v0 1536). Truncation = wrong.
 # num_ctx 8192 covers the longest L3 prompt (~1.2k tokens) plus 4096 of output.
 DECODING = {"temperature": 0, "top_k": 1, "top_p": 1, "min_p": 0, "seed": 42,
             "num_ctx": 8192, "num_predict": 4096}
-NO_PROXY = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+# Local lane bypasses the egress proxy; the remote lane goes through the environment's proxy.
+NO_PROXY = (urllib.request.build_opener(urllib.request.ProxyHandler({}))
+            if OLLAMA.startswith("http://127.0.0.1") else urllib.request.build_opener())
 
 
 def post(path, body, timeout=900):
@@ -35,7 +39,7 @@ def main(model, items_path, out_path, num_predict=None, num_ctx=None):
             r = post("/api/chat", {"model": model, "stream": False, "think": False,
                                    "options": opts,
                                    "messages": [{"role": "user", "content": item["prompt"]}]})
-            rec = {"id": item["id"], "model": model, "options": opts, "response": r["message"]["content"],
+            rec = {"id": item["id"], "model": model, "lane": OLLAMA, "options": opts, "response": r["message"]["content"],
                    "done_reason": r.get("done_reason"), "eval_count": r.get("eval_count"),
                    "eval_duration_ns": r.get("eval_duration"),
                    "prompt_eval_duration_ns": r.get("prompt_eval_duration"),

@@ -1,0 +1,13 @@
+{
+  "model": "qwen3.8:27b",
+  "ollama_version": "0.33.3",
+  "manifest_sha256": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "gguf_sha256": "f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d",
+  "gguf_bytes": 16810714464,
+  "projector_sha256": "ac3714bfdddeca31351f2752bf1a63f266f4df87c0b68c895e44945ca704448e",
+  "params_sha256": "906ee87bde6cff7bf3c3b1550f55cbbec261e027187fbb9f511f908ffc418334",
+  "image_index": "docker.io/ollama/ollama@sha256:32931b46719f673c05fdbaa81ccb26da18ea4a1c57590a754874ab28ba269eb2",
+  "image_amd64": "docker.io/ollama/ollama@sha256:57a73f11f75b32b97b59b003f351445c9c2a8af4b9d586ecdc928dee6150ef26",
+  "image_tag_at_pin": "0.33.3",
+  "measured": "2026-12-15 M4 Pro: ~/.ollama manifest shasum, layer digests; Docker Hub registry v2 manifest list"
+}
