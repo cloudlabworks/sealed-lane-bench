@@ -16,8 +16,16 @@ OLLAMA = os.environ.get("SLB_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
 DECODING = {"temperature": 0, "top_k": 1, "top_p": 1, "min_p": 0, "seed": 42,
             "num_ctx": 8192, "num_predict": 4096}
 # Local lane bypasses the egress proxy; the remote lane goes through the environment's proxy.
+def _remote_opener():
+    # The egress proxy re-signs TLS; CLT Python ignores SSL_CERT_FILE, so load it explicitly.
+    import ssl
+    ca = os.environ.get("SSL_CERT_FILE")
+    ctx = ssl.create_default_context(cafile=ca) if ca else ssl.create_default_context()
+    return urllib.request.build_opener(urllib.request.HTTPSHandler(context=ctx))
+
+
 NO_PROXY = (urllib.request.build_opener(urllib.request.ProxyHandler({}))
-            if OLLAMA.startswith("http://127.0.0.1") else urllib.request.build_opener())
+            if OLLAMA.startswith("http://127.0.0.1") else _remote_opener())
 
 
 def post(path, body, timeout=900):

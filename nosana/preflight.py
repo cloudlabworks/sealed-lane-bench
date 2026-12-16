@@ -11,8 +11,16 @@ import urllib.request
 
 PINS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "PINS.json")))
 URL = os.environ.get("SLB_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
+def _remote_opener():
+    # The egress proxy re-signs TLS; CLT Python ignores SSL_CERT_FILE, so load it explicitly.
+    import ssl
+    ca = os.environ.get("SSL_CERT_FILE")
+    ctx = ssl.create_default_context(cafile=ca) if ca else ssl.create_default_context()
+    return urllib.request.build_opener(urllib.request.HTTPSHandler(context=ctx))
+
+
 OPEN = (urllib.request.build_opener(urllib.request.ProxyHandler({}))
-        if URL.startswith("http://127.0.0.1") else urllib.request.build_opener())
+        if URL.startswith("http://127.0.0.1") else _remote_opener())
 
 
 def get(path):
