@@ -1,0 +1,39 @@
+{
+  "bench": "sealed-lane-bench",
+  "ciphertext_sha256": "9bb5ee7c2c45f0cdebc56e346af64a19ac5b11d605340ed61ad51fa586a83e9a",
+  "code_sha256": {
+    "nosana/PINS.json": "ab407af2a388a0ad4051a6cf78518a3c115480f484aa8fdec1c82740cfe7710d",
+    "nosana/ollama-qwen38-27b.json": "042573752a0284181714bf5e0db031d38b035096528a99e88e5b3a56a33e5352",
+    "nosana/preflight.py": "17b05f29da3698b7901a4d5e3f1d9ec3856e4da84255558fb086ce0243455cf6",
+    "slb/compare.py": "7d720e338789d5d68811dda780143cdfda973b1ed739b8953739b1a116504693",
+    "slb/generate.py": "16a6f2e7b81bfaff8ef01efeaeed35e46469f386a86e686c3724a0cd249adf4d",
+    "slb/grade.py": "4553f3c4a1a18b29753bfc49b53a5255b389186108ffcf17575297833b56e9f4",
+    "slb/run_local.py": "d386ebe206055c016612b2ed92b12a65694b2077e531db15ccbc80fe83226d57"
+  },
+  "decoding": "slb/run_local.py DECODING (hash above)",
+  "drand": {
+    "chain_hash": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+    "endpoint": "https://api.drand.sh",
+    "round": 34893621,
+    "unlock_utc": "2026-12-17T05:10:27Z"
+  },
+  "exam_spec": "arith_word:1=8 arith_word:2=16 arith_word:3=16 code_output:1=8 code_output:2=16 code_output:3=16 graph_path:1=8 graph_path:2=16 graph_path:3=16",
+  "git_head": "31d95f8e2c093c04c42c810d2c5a689afc49a3c8",
+  "manifest_version": 1,
+  "pins": {
+    "gguf_bytes": 16810714464,
+    "gguf_sha256": "f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d",
+    "image_amd64": "docker.io/ollama/ollama@sha256:57a73f11f75b32b97b59b003f351445c9c2a8af4b9d586ecdc928dee6150ef26",
+    "image_index": "docker.io/ollama/ollama@sha256:32931b46719f673c05fdbaa81ccb26da18ea4a1c57590a754874ab28ba269eb2",
+    "image_tag_at_pin": "0.33.3",
+    "manifest_sha256": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+    "measured": "2026-12-15 M4 Pro: ~/.ollama manifest shasum, layer digests; Docker Hub registry v2 manifest list",
+    "model": "qwen3.8:27b",
+    "ollama_version": "0.33.3",
+    "params_sha256": "906ee87bde6cff7bf3c3b1550f55cbbec261e027187fbb9f511f908ffc418334",
+    "projector_sha256": "ac3714bfdddeca31351f2752bf1a63f266f4df87c0b68c895e44945ca704448e"
+  },
+  "reporting_rule": "Every batch is reported. Truncated or unparseable = wrong. No reruns of failed items.",
+  "sealed_at_utc": "2026-12-16T05:10:30Z",
+  "validity_rule": "Valid only if the Arweave L1 block holding this manifest is 10+ min before unlock, checked on two gateways."
+}

@@ -1,2 +1,3 @@
 seal/js/node_modules/
 __pycache__/
+seals/*/validity.log

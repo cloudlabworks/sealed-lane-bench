@@ -1,0 +1,16 @@
+{
+  "checked_utc": "2026-12-16T05:12:48Z",
+  "gateways": {
+    "https://arweave.net/graphql": {
+      "ciphertext_tx": null,
+      "manifest_tx": null
+    },
+    "https://vilenarios.com/graphql": {
+      "ciphertext_tx": null,
+      "manifest_tx": null
+    }
+  },
+  "margin_s": 600,
+  "unlock_utc": "2026-12-17T05:10:27Z",
+  "verdict": "pending"
+}
