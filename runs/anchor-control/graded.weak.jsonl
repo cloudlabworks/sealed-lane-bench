@@ -1,0 +1,12 @@
+{"answer": 122, "correct": true, "family": "arith_word", "got": 122, "id": "arith_word-L1-000", "level": 1, "status": "ok"}
+{"answer": 67, "correct": false, "family": "arith_word", "got": 593, "id": "arith_word-L2-000", "level": 2, "status": "ok"}
+{"answer": 154, "correct": false, "family": "arith_word", "got": null, "id": "arith_word-L3-000", "level": 3, "status": "unparseable"}
+{"answer": 123, "correct": false, "family": "arith_word", "got": null, "id": "arith_word-L3-001", "level": 3, "status": "truncated"}
+{"answer": 46, "correct": false, "family": "code_output", "got": 27, "id": "code_output-L1-000", "level": 1, "status": "ok"}
+{"answer": 1, "correct": false, "family": "code_output", "got": null, "id": "code_output-L2-000", "level": 2, "status": "unparseable"}
+{"answer": 38, "correct": false, "family": "code_output", "got": null, "id": "code_output-L3-000", "level": 3, "status": "truncated"}
+{"answer": 109, "correct": false, "family": "code_output", "got": null, "id": "code_output-L3-001", "level": 3, "status": "truncated"}
+{"answer": 6, "correct": false, "family": "graph_path", "got": null, "id": "graph_path-L1-000", "level": 1, "status": "truncated"}
+{"answer": 11, "correct": false, "family": "graph_path", "got": 109, "id": "graph_path-L2-000", "level": 2, "status": "ok"}
+{"answer": 17, "correct": false, "family": "graph_path", "got": null, "id": "graph_path-L3-000", "level": 3, "status": "unparseable"}
+{"answer": 37, "correct": false, "family": "graph_path", "got": null, "id": "graph_path-L3-001", "level": 3, "status": "unparseable"}
