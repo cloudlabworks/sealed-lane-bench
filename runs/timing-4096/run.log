@@ -1,0 +1,12 @@
+arith_word-L1-000 stop 264 tok 9.8 tok/s 36.28s
+arith_word-L2-000 stop 643 tok 10.7 tok/s 102.46s
+arith_word-L3-000 stop 843 tok 10.8 tok/s 120.81s
+arith_word-L3-001 stop 1080 tok 10.8 tok/s 140.73s
+code_output-L1-000 stop 1385 tok 11.0 tok/s 128.92s
+code_output-L2-000 stop 1620 tok 10.4 tok/s 159.55s
+code_output-L3-000 length 4096 tok 10.8 tok/s 382.11s
+code_output-L3-001 stop 2524 tok 10.0 tok/s 257.78s
+graph_path-L1-000 stop 1195 tok 9.4 tok/s 128.48s
+graph_path-L2-000 stop 2211 tok 9.6 tok/s 232.06s
+graph_path-L3-000 stop 1600 tok 9.4 tok/s 206.64s
+graph_path-L3-001 length 4096 tok 9.5 tok/s 432.39s

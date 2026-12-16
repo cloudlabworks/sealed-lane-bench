@@ -1,0 +1,10 @@
+arith_word/L1    1/1 correct  {'unparseable': 0, 'truncated': 0, 'empty': 0}
+arith_word/L2    1/1 correct  {'unparseable': 0, 'truncated': 0, 'empty': 0}
+arith_word/L3    2/2 correct  {'unparseable': 0, 'truncated': 0, 'empty': 0}
+code_output/L1   1/1 correct  {'unparseable': 0, 'truncated': 0, 'empty': 0}
+code_output/L2   1/1 correct  {'unparseable': 0, 'truncated': 0, 'empty': 0}
+code_output/L3   1/2 correct  {'unparseable': 0, 'truncated': 1, 'empty': 0}
+graph_path/L1    1/1 correct  {'unparseable': 0, 'truncated': 0, 'empty': 0}
+graph_path/L2    1/1 correct  {'unparseable': 0, 'truncated': 0, 'empty': 0}
+graph_path/L3    1/2 correct  {'unparseable': 0, 'truncated': 1, 'empty': 0}
+ALL              10/12 correct  {'unparseable': 0, 'truncated': 2, 'empty': 0}
