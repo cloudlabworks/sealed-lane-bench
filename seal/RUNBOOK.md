@@ -10,7 +10,7 @@ step 3 runs without Alex's explicit go. Steps 1-2 are local and were tested 2026
 | `seal.py seal --hours 0.05 /tmp/slb-seal-test` (2-item test spec) then `open` after unlock | items regenerated, hashes checked, sha256 12399dae...ee7fe |
 | `upload.mjs` dry-run | two data items signed offline with a throwaway key: ciphertext 1991 B, manifest 3733 B, valid=true, nothing sent |
 | `upload.mjs --publish` without approval env | REFUSED (exit 3) |
-| Default exam spec | 72 items (6/8/10 per level per family), verified by generator |
+| Default exam spec | read from `slb/EXAM_SPEC`: 120 items (8/16/16 per level per family), verified by generator |
 
 ## Run (when Alex says go)
 1. Freeze code: `git status` clean; commit. The manifest records `git_head` and SHA-256 of every file in `CODE`.

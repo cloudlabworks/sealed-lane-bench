@@ -20,7 +20,7 @@ At L3 the exam partly measures verbosity under a fixed budget; this goes into th
 | Option | Per family L1/L2/L3 | Items | Local hours |
 |---|---|---|---|
 | S | 5/5/5 | 45 | 2.2 |
-| **M (proposed)** | 6/8/10 | 72 | 3.7 |
+| ~~M (proposed)~~ superseded: frozen at 120 in `slb/EXAM_SPEC` (e3f2483, earlier) | 6/8/10 | 72 | 3.7 |
 | L | 6/10/14 | 90 | 4.9 |
 M gives a Wald 95% half-width of about +-9 points overall at 80% accuracy (+-16 per family).
 Remote-lane time per item: UNKNOWN until the Nosana canary.

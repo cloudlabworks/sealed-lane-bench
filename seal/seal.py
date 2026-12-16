@@ -21,9 +21,10 @@ TLE = os.path.join(ROOT, "bin", "tle")
 CHAIN = "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971"  # quicknet
 DRAND = ["https://api.drand.sh", "https://drand.cloudflare.com"]
 # Exam spec: fixed before sealing. Size set from runs/timing-4096 (see State in the design file).
-# Proposed M size (runs/timing-4096/RESULT.md): 72 items, ~3.7 h per local pass. Override only before sealing.
-EXAM_SPEC = os.environ.get("SLB_EXAM_SPEC", " ".join(
-    f"{f}:{lv}={n}" for f in ("arith_word", "code_output", "graph_path") for lv, n in ((1, 6), (2, 8), (3, 10))))
+# Single source: slb/EXAM_SPEC (frozen 120 items, 8:16:16 per family, commit e3f2483).
+# SLB_EXAM_SPEC overrides only for dry runs; the manifest records whichever was used.
+with open(os.path.join(ROOT, "slb", "EXAM_SPEC")) as _f:
+    EXAM_SPEC = os.environ.get("SLB_EXAM_SPEC", _f.read().strip())
 CODE = ["slb/generate.py", "slb/grade.py", "slb/run_local.py", "slb/compare.py", "nosana/PINS.json",
         "nosana/ollama-qwen38-27b.json", "nosana/preflight.py"]
 DIRECT = urllib.request.build_opener(urllib.request.ProxyHandler({}))
