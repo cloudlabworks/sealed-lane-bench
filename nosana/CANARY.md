@@ -11,7 +11,12 @@ Both are 24 GB class; the model is 16.8 GB of weights plus an 8192 context.
 
 ## Steps
 1. deploy.nosana.com > Deployments > Create. Paste `nosana/ollama-qwen38-27b.json`.
-   UNVERIFIED until the dashboard validator accepts it: `entrypoint` and `meta.system_requirements` keys.
+   ~~UNVERIFIED until the dashboard validator accepts it: `entrypoint` and `meta.system_requirements` keys.~~
+   Checked against docs 2026-12-15 20:55 PT (the dashboard validator has still not seen it):
+   - Op-level `entrypoint`: documented in the SDK `ContainerRun` interface (`entrypoint?: string | CMDArray`, learn.nosana.com/kit/reference/interfaces/ContainerRun.html), and Nosana's Endpoints doc runs `ollama/ollama` with `entrypoint ["/bin/sh"]` + `cmd ["-c", ...]`. Our `["/bin/sh","-c"]` + `[script]` is the same Docker exec form. Required: the pinned image config (`sha256:2a5d0462...`, read from registry-1.docker.io 20:57) has Entrypoint `["/bin/ollama"]`, Cmd `["serve"]`.
+   - Op-level `env`: used in the official Services example (open-webui op).
+   - VRAM key: the deployments pages (Services, Options, Intro) use `meta.system_requirements`; the older inference reference (2025-05) says `system_resources`. Kept `system_requirements`. The market is pinned to 24 GB cards, so this key is advisory.
+   - If the validator rejects the JSON anyway: delete `meta.system_requirements` first (market pin covers it), retry once, record the error text here.
    If rejected, drop `meta.system_requirements` first (the market already fixes the GPU).
 2. Configure > Deployment Configuration: Strategy **Simple**, Replica Count **1**, Container Timeout **2 h**.
 3. Market: primary above. Launch. Record the deployment id and the exposed URL `https://<id>.node.k8s.prd.nos.ci`.
