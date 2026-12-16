@@ -1,0 +1,1 @@
+{"name":"slb-seal","private":true,"type":"module","dependencies":{"@ardrive/turbo-sdk":"2.2.0","arweave":"3.1.0"}}
